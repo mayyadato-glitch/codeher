@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>CodeHer | مُبرمِجة 👩‍💻</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --surface3: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --border: #1e3a5f;
+    --glow: 0 0 20px rgba(0,212,255,0.3);
+    --glow2: 0 0 20px rgba(124,58,237,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #0d1b2e 0%, #1a0533 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+  }
+  .header-title {
+    font-size: 18px;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+  }
+  .header-sub {
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+  .header-logo {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: var(--glow);
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    margin: 0 16px;
+    background: var(--surface2);
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 10px;
+    transition: width 0.6s ease;
+    width: 0%;
+  }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(0,212,255,0.06);
+  }
+  .tab-badge {
+    background: var(--accent2);
+    color: white;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+  }
+  .panel {
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .panel.active { display: block; }
+
+  /* ===== LESSON CARDS ===== */
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .lesson-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+  .lesson-card.blue::before { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+  .lesson-card.green::before { background: linear-gradient(90deg, var(--accent3), #34d399); }
+  .lesson-card.orange::before { background: linear-gradient(90deg, var(--accent4), #fbbf24); }
+  .lesson-card.red::before { background: linear-gradient(90deg, var(--danger), #f87171); }
+  .lesson-card:hover, .lesson-card:active {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .lesson-card.done { opacity: 0.7; }
+  .lesson-card.done::after {
+    content: '✓';
+    position: absolute;
+    top: 10px; left: 10px;
+    background: var(--accent3);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .lesson-icon { font-size: 28px; margin-bottom: 8px; }
+  .lesson-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .lesson-desc {
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+  .lesson-page {
+    font-size: 10px;
+    color: var(--accent);
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* ===== CODE EDITOR ===== */
+  .editor-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 10px;
+  }
+  .editor-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .editor-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .editor-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-run {
+    background: linear-gradient(135deg, var(--accent3), #059669);
+    color: white;
+    box-shadow: 0 0 12px rgba(16,185,129,0.4);
+  }
+  .btn-run:active { transform: scale(0.96); }
+  .btn-reset {
+    background: var(--surface2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .btn-hint {
+    background: linear-gradient(135deg, var(--accent4), #d97706);
+    color: white;
+  }
+  .btn-check {
+    background: linear-gradient(135deg, var(--accent2), #5b21b6);
+    color: white;
+    box-shadow: var(--glow2);
+  }
+  .code-area {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-top: none;
+    color: #e6edf3;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 14px;
+    resize: none;
+    outline: none;
+    flex: 1;
+    min-height: 180px;
+    direction: ltr;
+    text-align: left;
+    tab-size: 2;
+    border-radius: 0 0 12px 12px;
+  }
+  .output-box {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    min-height: 100px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--accent3);
+    direction: ltr;
+    text-align: left;
+    position: relative;
+  }
+  .output-label {
+    position: absolute;
+    top: -10px; right: 14px;
+    background: var(--bg);
+    padding: 0 8px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px;
+    color: var(--text2);
+    font-weight: 600;
+  }
+  .output-error { color: var(--danger); }
+  .output-success { color: var(--accent3); }
+
+  /* ===== EXERCISES PANEL ===== */
+  .exercise-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .exercise-card.active-ex {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .exercise-card:hover { border-color: var(--accent2); }
+  .ex-num {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .ex-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .ex-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .ex-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text2);
+  }
+  .status-dot.solved { background: var(--accent3); box-shadow: 0 0 8px rgba(16,185,129,0.5); }
+  .status-dot.attempted { background: var(--accent4); }
+
+  /* ===== QUIZ ===== */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .quiz-q span { color: var(--accent); }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-option {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    text-align: right;
+    transition: all 0.2s;
+    direction: ltr;
+    font-family: 'Courier New', monospace;
+  }
+  .quiz-option.arabic-opt {
+    direction: rtl;
+    font-family: 'Tajawal', sans-serif;
+  }
+  .quiz-option:hover { border-color: var(--accent2); background: var(--surface3); }
+  .quiz-option.correct { border-color: var(--accent3); background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .quiz-option.wrong { border-color: var(--danger); background: rgba(239,68,68,0.15); color: var(--danger); }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(16,185,129,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
+  .quiz-feedback.no { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid var(--danger); }
+
+  /* ===== CHEATSHEET ===== */
+  .cheat-section {
+    margin-bottom: 16px;
+  }
+  .cheat-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cheat-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cheat-code {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #e6edf3;
+    direction: ltr;
+    text-align: left;
+    background: #0d1117;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .cheat-code .kw { color: #ff7b72; }
+  .cheat-code .fn { color: #d2a8ff; }
+  .cheat-code .str { color: #a5d6ff; }
+  .cheat-code .cm { color: #8b949e; }
+  .cheat-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--surface);
+    border: 1px solid var(--accent3);
+    color: var(--accent3);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 0 30px rgba(16,185,129,0.4);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: var(--surface2);
+    border: none;
+    color: var(--text2);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-code {
+    background: #0d1117;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #e6edf3;
+    direction: ltr;
+    text-align: left;
+    margin: 10px 0;
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+  .modal-p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  /* Score display */
+  .score-chip {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 20px;
+    box-shadow: var(--glow);
+  }
+
+  /* Stars */
+  .stars-row {
+    display: flex;
+    gap: 2px;
+    margin-top: 8px;
+  }
+  .star { font-size: 16px; }
+
+  /* Preview iframe */
+  .preview-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 160px;
+    position: relative;
+  }
+  .preview-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .preview-label {
+    font-size: 11px;
+    color: var(--text2);
+    margin-bottom: 6px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  @media (max-width: 500px) {
+    .lessons-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="header-title">👩‍💻 CodeHer — مُبرمِجة</div>
+    <div class="header-sub">الدرس الخامس — الموقع التفاعلي</div>
+    <div id="header-name" style="font-size:11px;color:var(--accent3);font-weight:700;margin-top:2px;"></div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="score-chip" id="scoreChip">0 نقطة</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('lessons')" id="tab-lessons">📚 الدروس</div>
+  <div class="tab" onclick="switchTab('teacher')" id="tab-teacher">👩‍🏫 المعلمة</div>
+  <div class="tab" onclick="switchTab('editor')" id="tab-editor">💻 المحرر <span class="tab-badge">Live</span></div>
+  <div class="tab" onclick="switchTab('exercises')" id="tab-exercises">🏋️ التدريبات</div>
+  <div class="tab" onclick="switchTab('quiz')" id="tab-quiz">🎯 الاختبار</div>
+  <div class="tab" onclick="switchTab('cheat')" id="tab-cheat">📋 المرجع</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ===== LESSONS PANEL ===== -->
+  <div class="panel active" id="panel-lessons">
+    <div style="font-size:13px;color:var(--text2);margin-bottom:14px;font-weight:600;">اضغط على الدرس لعرض المحتوى والمثال</div>
+    <div class="lessons-grid" id="lessonsGrid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <!-- ===== EDITOR PANEL ===== -->
+  <div class="panel" id="panel-editor">
+    <div class="editor-wrap">
+      <div>
+        <div class="editor-header">
+          <div class="editor-title" id="editorTitle">🧪 المحرر الحر — اكتب كودك هنا</div>
+          <div class="editor-actions">
+            <button class="btn btn-hint" onclick="showHint()">💡 تلميح</button>
+            <button class="btn btn-reset" onclick="resetCode()">↺ مسح</button>
+            <button class="btn btn-run" onclick="runCode()">▶ تشغيل</button>
+          </div>
+        </div>
+        <textarea class="code-area" id="codeArea" spellcheck="false" placeholder="// اكتب كود JavaScript هنا...
+// مثال:
+document.write('مرحباً بالعالم!');" rows="10"></textarea>
+      </div>
+
+      <div>
+        <div class="preview-label">🖥️ معاينة مباشرة</div>
+        <div class="preview-box">
+          <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+
+      <div class="output-box">
+        <span class="output-label">📤 المخرجات والأخطاء</span>
+        <div id="outputDiv" style="min-height:40px;">جاهز للتشغيل...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISES PANEL ===== -->
+  <div class="panel" id="panel-exercises">
+    <div id="exercisesList"></div>
+  </div>
+
+  <!-- ===== QUIZ PANEL ===== -->
+  <div class="panel" id="panel-quiz">
+    <div style="margin-bottom:16px;">
+      <div style="font-size:16px;font-weight:800;color:var(--accent);">🎯 اختبر فهمك</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px;">أسئلة مبنية على التدريبات ص٢٩٣-٢٩٧</div>
+    </div>
+    <div id="quizContainer"></div>
+    <div style="margin-top:16px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:14px;font-weight:700;">نتيجتك: <span id="quizScore" style="color:var(--accent);">0/0</span></div>
+      <button class="btn btn-check" onclick="resetQuiz()">🔄 إعادة المحاولة</button>
+    </div>
+  </div>
+
+  <!-- ===== CHEATSHEET PANEL ===== -->
+  <div class="panel" id="panel-cheat">
+    <div id="cheatContent"></div>
+  </div>
+
+
+  <!-- ===== TEACHER PANEL ===== -->
+  <div class="panel" id="panel-teacher">
+    <div id="teacherContent"></div>
+  </div>
+
+</div>
+
+<!-- LESSON MODAL -->
+<div class="modal-overlay" id="lessonModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <button class="btn btn-run" style="margin-top:14px;width:100%;justify-content:center;" onclick="loadInEditor()">💻 جرّب في المحرر</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA ====================
+let score = 0;
+let completedLessons = new Set();
+let solvedExercises = new Set();
+let quizAnswers = {};
+let quizCorrect = 0;
+let currentLessonCode = '';
+
+const lessons = [
+  {
+    id: 0, color: 'blue', icon: '📝',
+    title: 'دالة document.write()',
+    desc: 'عرض نص مباشرة في صفحة HTML',
+    page: 'ص ٢٧٥-٢٧٦',
+    explanation: `تستخدم هذه الدالة لعرض نص محدد داخل صفحة HTML مباشرةً.`,
+    code: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head><meta charset="UTF-8"/>\n<title>مثال</title></head>\n<body>\n  <h2>صفحة إلكترونية</h2>\n  <script>\n    document.write("مرحباً! هذا النص من JavaScript.");\n  </` + `script>\n</body>\n</html>`
+  },
+  {
+    id: 1, color: 'green', icon: '🔔',
+    title: 'دالة window.alert()',
+    desc: 'عرض مربع تنبيه للمستخدم',
+    page: 'ص ٢٧٦-٢٧٧',
+    explanation: `تعرض هذه الدالة مربع حوار يحتوي على رسالة، ويجب على المستخدم الضغط على موافق لإغلاقه.`,
+    code: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head><meta charset="UTF-8"/></head>\n<body>\n  <h2>مثال التنبيه</h2>\n  <script>\n    window.alert("مرحباً بك في موقعي!");\n  </` + `script>\n</body>\n</html>`
+  },
+  {
+    id: 2, color: 'orange', icon: '🔗',
+    title: 'getElementById()',
+    desc: 'تغيير محتوى عنصر HTML بالمعرّف',
+    page: 'ص ٢٧٨',
+    explanation: `تستخدم هذه الدالة للوصول إلى عنصر HTML عبر معرّفه (id) وتغيير محتواه.`,
+    code: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head><meta charset="UTF-8"/></head>\n<body>\n  <p id="msg">مرحباً</p>\n  <script>\n    document.getElementById("msg").innerHTML = "صباح الخير!";\n  </` + `script>\n</body>\n</html>`
+  },
+  {
+    id: 3, color: 'red', icon: '🖱️',
+    title: 'إنشاء زر تفاعلي',
+    desc: 'زر يُشغّل دالة عند الضغط عليه',
+    page: 'ص ٢٧٩',
+    explanation: `يستخدم وسم <button> مع خاصية onclick لتشغيل دالة JavaScript عند الضغط على الزر.`,
+    code: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head><meta charset="UTF-8"/></head>\n<body>\n  <p id="txt">مرحباً</p>\n  <button onclick="changeTxt()">اضغط هنا</button>\n  <script>\n    function changeTxt() {\n      document.getElementById("txt").innerHTML = "صباح الخير!";\n    }\n  </` + `script>\n</body>\n</html>`
+  },
+  {
+    id: 4, color: 'blue', icon: '📁',
+    title: 'ملف JS خارجي',
+    desc: 'ربط ملف JavaScript خارجي بصفحة HTML',
+    page: 'ص ٢٨٠-٢٨٢',
+    explanation: `يمكن كتابة كود JavaScript في ملف منفصل بامتداد .js وربطه بملف HTML باستخدام خاصية src في وسم script.`,
+    code: `<!-- ملف HTML -->\n<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head><meta charset="UTF-8"/></head>\n<body>\n  <h1 id="greeting"></h1>\n  <script src="greeting.js"></` + `script>\n</body>\n</html>\n\n/* ملف greeting.js */\nvar today = new Date();\nvar hour = today.getHours();\nif (hour < 12) {\n  document.getElementById("greeting").innerHTML = "صباح الخير!";\n} else if (hour > 18) {\n  document.getElementById("greeting").innerHTML = "مساء الخير!";\n} else {\n  document.getElementById("greeting").innerHTML = "مرحباً!";\n}`
+  },
+  {
+    id: 5, color: 'green', icon: '🍔',
+    title: 'قائمة همبرغر',
+    desc: 'قائمة تتكيف مع حجم الشاشة',
+    page: 'ص ٢٨٣-٢٨٨',
+    explanation: `قائمة الهامبرغر هي أيقونة (☰) تظهر في الشاشات الصغيرة، وعند الضغط عليها تعرض عناصر القائمة في عمود.`,
+    code: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n<meta charset="UTF-8"/>\n<style>\n.menu { display: flex; gap: 10px; background:#333; padding:10px; }\n.menu a { color:white; text-decoration:none; padding:6px 12px; }\n.menu .icon { display:none; cursor:pointer; color:white; font-size:20px; }\n@media (max-width:400px) {\n  .menu li a { display:none; }\n  .menu .icon { display:block; }\n}\n.menu.responsive { flex-direction:column; }\n.menu.responsive li a { display:block; }\n</style>\n</head>\n<body>\n<div class="menu" id="myMenu">\n  <div class="icon" onclick="toggleMenu()">☰</div>\n  <a href="#">الرئيسية</a>\n  <a href="#">من نحن</a>\n  <a href="#">اتصل بنا</a>\n</div>\n<script>\nfunction toggleMenu() {\n  var x = document.getElementById("myMenu");\n  if (x.className === "menu") x.className += " responsive";\n  else x.className = "menu";\n}\n</` + `script>\n</body>\n</html>`
+  },
+  {
+    id: 6, color: 'orange', icon: '🔍',
+    title: 'تحسين محركات البحث SEO',
+    desc: 'تقنيات رفع ترتيب الموقع في نتائج البحث',
+    page: 'ص ٢٨٩-٢٩٢',
+    explanation: `SEO هو مجموعة تقنيات لرفع ترتيب الموقع في نتائج البحث:\n• تحسين العناوين والكلمات المفتاحية\n• اختيار صور بأحجام مناسبة\n• تشغيل أدوات التتبع\n\nمحركات البحث تعمل بثلاث مراحل: الزحف ← الفهرسة ← الترتيب`,
+    code: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n<meta charset="UTF-8"/>\n<!-- تحسين SEO -->\n<title>كرة القدم السعودية - دوري المحترفين</title>\n<meta name="description" content="أخبار كرة القدم السعودية"/>\n<meta name="keywords" content="كرة القدم, دوري المحترفين, السعودية"/>\n</head>\n<body>\n<h1>كرة القدم السعودية</h1>\n<p>موقع متخصص في أخبار الدوري السعودي للمحترفين.</p>\n</body>\n</html>`
+  },
+  {
+    id: 7, color: 'red', icon: '⚡',
+    title: 'CSR مقابل SSR',
+    desc: 'العرض من جانب العميل والخادم',
+    page: 'ص ٢٩٠-٢٩٢',
+    explanation: `العرض من جانب العميل (CSR): المتصفح يجمع الصفحة\n• مزايا: تفاعل سريع، مناسب للتطبيقات\n• عيوب: ضعيف في SEO، تحميل أولي بطيء\n\nالعرض من جانب الخادم (SSR): الخادم يجهّز الصفحة كاملة\n• مزايا: ممتاز لـ SEO، تحميل أولي سريع\n• عيوب: طلبات خادم أكثر`,
+    code: `// مقارنة CSR vs SSR\n\n// CSR - العرض من جانب العميل\n// الخادم يرسل HTML فارغاً\n// JavaScript تبني المحتوى في المتصفح\n\n// SSR - العرض من جانب الخادم\n// الخادم يرسل HTML كامل وجاهز\n// المتصفح يعرضه مباشرة\n\n// مثال: عرض محتوى ديناميكي\nvar data = { name: "أحمد", score: 95 };\ndocument.write(\n  "<h2>مرحباً " + data.name + "</h2>"\n  + "<p>درجتك: " + data.score + "</p>"\n);`
+  }
+];
+
+const exercises = [
+  {
+    id: 0, num: 'تدريب ١',
+    title: 'تحليل مقطع برمجي',
+    desc: 'انظر إلى المقطع البرمجي في ص٢٩٣ — يعرض عنواناً بلون أخضر، وعند الضغط على الزر يُشغّل دالتين:\n١. تعيد كتابة المحتوى بـ document.write\n٢. تعرض مربع تنبيه بـ window.alert',
+    starter: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n  <title>تدريب 1</title>\n  <style>\n    h1 { color: green; }\n    body { text-align: center; }\n  </style>\n</head>\n<body>\n  <h1>مدرستنا ستشارك فيها.</h1>\n  <button onclick="myFunction()">للحصول على معلومات، اضغط هنا.</button>\n  <script>\n    function myFunction() {\n      // أضف document.write هنا\n      \n      // أضف window.alert هنا\n      \n    }\n  </` + `script>\n</body>\n</html>`,
+    hint: 'استخدم document.write لكتابة موعد التجمع، وwindow.alert لعرض رسالة عن البطولة.'
+  },
+  {
+    id: 1, num: 'تدريب ٣',
+    title: 'مربع تنبيه لزائري الصفحة',
+    desc: 'أضف مقطع برمجي يعرض مربع تنبيه بالرسالة: "انتبه! معلومات الصفحة قديمة"',
+    starter: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n  <meta charset="UTF-8"/>\n  <title>تدريب 3</title>\n</head>\n<body>\n  <h1>تبدأ بطولة كرة القدم المدرسية في الأول من نوفمبر.</h1>\n  <!-- أضف مقطع JavaScript هنا -->\n  \n</body>\n</html>`,
+    hint: 'استخدم وسم <script> وبداخله window.alert("الرسالة");'
+  },
+  {
+    id: 2, num: 'تدريب ٤',
+    title: 'عرض التاريخ والوقت',
+    desc: 'أضف مقطع JavaScript يعرض التاريخ والوقت الحاليين في الصفحة',
+    starter: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n  <meta charset="UTF-8"/>\n  <title>تدريب 4</title>\n</head>\n<body>\n  <h1>احصل على معلومات حول التاريخ والوقت.</h1>\n  <!-- أضف JavaScript هنا لعرض التاريخ والوقت -->\n  \n</body>\n</html>`,
+    hint: 'استخدم: var d = new Date(); document.write(d);'
+  },
+  {
+    id: 3, num: 'تدريب ٥',
+    title: 'عرض التاريخ بالضغط على زر',
+    desc: 'مثل تدريب ٤، لكن يظهر التاريخ فقط عند الضغط على زر',
+    starter: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n  <meta charset="UTF-8"/>\n  <title>تدريب 5</title>\n</head>\n<body>\n  <h1>احصل على معلومات حول التاريخ والوقت.</h1>\n  <p id="dateDisplay"></p>\n  <!-- أضف زراً ودالة JavaScript هنا -->\n  \n</body>\n</html>`,
+    hint: 'أنشئ <button onclick="showDate()"> ثم دالة تضع new Date() في innerHTML'
+  },
+  {
+    id: 4, num: 'تدريب ٦',
+    title: 'رسالة ترحيب ذكية',
+    desc: 'أنشئ رسالة ترحيب تتغير حسب وقت اليوم: صباح الخير / مرحباً / مساء الخير',
+    starter: `<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head><meta charset="UTF-8"/></head>\n<body>\n  <h1 id="greeting" style="text-align:center;color:#426C35;font-size:40px;"></h1>\n  <script>\n    var today = new Date();\n    var hourNow = today.getHours();\n    var greeting;\n    // أكمل الكود هنا\n    // if hourNow < 12 -> "صباح الخير"\n    // else if hourNow > 18 -> "مساء الخير"\n    // else -> "مرحباً"\n    \n    document.getElementById("greeting").innerHTML = greeting;\n  </` + `script>\n</body>\n</html>`,
+    hint: 'استخدم if/else if/else مع متغير greeting'
+  }
+];
+
+const quizData = [
+  {
+    q: 'ما الوسم الصحيح في HTML لكتابة مقطع JavaScript؟',
+    options: ['&lt;javascript&gt;', '&lt;scripted&gt;', '&lt;script&gt;', '&lt;js&gt;'],
+    correct: 2, arabic: true
+  },
+  {
+    q: 'ما الصيغة الصحيحة للرجوع إلى ملف خارجي example.js؟',
+    options: ['&lt;script src="example.js"&gt;', '&lt;script href="example.js"&gt;', '&lt;script ref="example.js"&gt;', '&lt;script name="example.js"&gt;'],
+    correct: 0, arabic: false
+  },
+  {
+    q: 'أي صيغة صحيحة لعرض "هذا مثال" في مربع التنبيه؟',
+    options: ['alertbox("هذا مثال");', 'msg("هذا مثال");', 'msgbox("هذا مثال");', 'window.alert("هذا مثال");'],
+    correct: 3, arabic: false
+  },
+  {
+    q: 'ما الصيغة الصحيحة لإنشاء دالة باسم sayHello؟',
+    options: ['function = sayHello()', 'function sayHello()', 'function := sayHello()', 'function : sayHello()'],
+    correct: 1, arabic: false
+  },
+  {
+    q: 'كيف يمكن استدعاء الدالة sayHello() في JavaScript؟',
+    options: ['call sayHello();', 'call function sayHello();', 'sayHello();', 'function sayHello();'],
+    correct: 2, arabic: false
+  },
+  {
+    q: 'ما ناتج تنفيذ: a = 8 + "8"; ثم document.write(a);',
+    options: ['16', 'خطأ في التحويل البرمجي', '88', 'خطأ في وقت التشغيل'],
+    correct: 2, arabic: true
+  },
+  {
+    q: 'ما الدالة الصحيحة لتغيير محتوى الفقرة التي معرفها p1؟',
+    options: [
+      'document.getElement("p1").innerHTML = "صباح الخير";',
+      'document.getElementById(p1).innerHTML = "صباح الخير";',
+      'document.getId("p1").innerHTML = "صباح الخير";',
+      'document.getElementById("p1").innerHTML = "صباح الخير";'
+    ],
+    correct: 3, arabic: true
+  }
+];
+
+const cheatData = [
+  {
+    title: '📝 عرض المحتوى', items: [
+      { code: '<span class="fn">document</span>.<span class="fn">write</span>(<span class="str">"النص"</span>);', desc: 'يكتب نصاً مباشرة في صفحة HTML' },
+      { code: '<span class="fn">window</span>.<span class="fn">alert</span>(<span class="str">"الرسالة"</span>);', desc: 'يعرض مربع تنبيه للمستخدم' },
+    ]
+  },
+  {
+    title: '🔗 التحكم بعناصر HTML', items: [
+      { code: '<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"المعرف"</span>).<span class="fn">innerHTML</span> = <span class="str">"النص"</span>;', desc: 'يغيّر محتوى عنصر بمعرّفه' },
+      { code: '<span class="kw">&lt;button</span> <span class="fn">onclick</span>=<span class="str">"myFunction()"</span><span class="kw">&gt;</span>اضغط<span class="kw">&lt;/button&gt;</span>', desc: 'زر يُشغّل دالة عند الضغط' },
+    ]
+  },
+  {
+    title: '⚙️ الدوال والمتغيرات', items: [
+      { code: '<span class="kw">function</span> <span class="fn">myFunction</span>() { <span class="cm">// الكود هنا</span> }', desc: 'تعريف دالة' },
+      { code: '<span class="kw">var</span> x = <span class="str">"قيمة"</span>;', desc: 'تعريف متغير' },
+      { code: '<span class="kw">var</span> today = <span class="kw">new</span> <span class="fn">Date</span>();', desc: 'الحصول على التاريخ والوقت' },
+      { code: 'today.<span class="fn">getHours</span>()', desc: 'الحصول على الساعة الحالية (0-23)' },
+    ]
+  },
+  {
+    title: '🔀 الجمل الشرطية', items: [
+      { code: '<span class="kw">if</span> (hour < 12) { <span class="cm">// صباح</span> }\n<span class="kw">else if</span> (hour > 18) { <span class="cm">// مساء</span> }\n<span class="kw">else</span> { <span class="cm">// نهار</span> }', desc: 'جملة شرطية لتغيير السلوك' },
+    ]
+  },
+  {
+    title: '📁 ملف JS خارجي', items: [
+      { code: '<span class="kw">&lt;script</span> <span class="fn">src</span>=<span class="str">"ملف.js"</span><span class="kw">&gt;&lt;/script&gt;</span>', desc: 'ربط ملف JavaScript خارجي' },
+    ]
+  },
+  {
+    title: '🔍 SEO — تحسين محركات البحث', items: [
+      { code: '<span class="kw">&lt;title&gt;</span>كلمة مفتاحية - اسم الموقع<span class="kw">&lt;/title&gt;</span>', desc: 'العنوان الرئيس مهم جداً لـ SEO' },
+      { code: '<span class="kw">&lt;meta</span> <span class="fn">name</span>=<span class="str">"description"</span> <span class="fn">content</span>=<span class="str">"وصف"</span><span class="kw">/&gt;</span>', desc: 'وصف الصفحة للمحركات' },
+    ]
+  }
+];
+
+// ==================== INIT ====================
+function init() {
+  renderLessons();
+  renderExercises();
+  renderQuiz();
+  renderCheat();
+  updateProgress();
+}
+
+// ==================== LESSONS ====================
+function renderLessons() {
+  const grid = document.getElementById('lessonsGrid');
+  grid.innerHTML = lessons.map(l => `
+    <div class="lesson-card ${l.color} ${completedLessons.has(l.id) ? 'done' : ''}" onclick="openLesson(${l.id})">
+      <div class="lesson-icon">${l.icon}</div>
+      <div class="lesson-title">${l.title}</div>
+      <div class="lesson-desc">${l.desc}</div>
+      <div class="lesson-page">${l.page}</div>
+    </div>
+  `).join('');
+}
+
+function openLesson(id) {
+  const l = lessons[id];
+  currentLessonCode = l.code;
+  document.getElementById('modalTitle').innerHTML = `${l.icon} ${l.title}`;
+  document.getElementById('modalBody').innerHTML = `
+    <p class="modal-p">${l.explanation.replace(/\n/g, '<br/>')}</p>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:6px;font-weight:600;">📄 الكود:</div>
+    <pre class="modal-code">${escHtml(l.code)}</pre>
+    <div style="font-size:11px;color:var(--accent);font-weight:600;">${l.page}</div>
+  `;
+  document.getElementById('lessonModal').classList.add('open');
+  if (!completedLessons.has(id)) {
+    completedLessons.add(id);
+    addScore(10);
+    showToast('✅ درس جديد مكتمل! +10 نقاط');
+    renderLessons();
+    updateProgress();
+  }
+}
+
+function closeModal() {
+  document.getElementById('lessonModal').classList.remove('open');
+}
+
+function loadInEditor() {
+  closeModal();
+  document.getElementById('codeArea').value = currentLessonCode;
+  switchTab('editor');
+  document.getElementById('editorTitle').textContent = '💻 المحرر — جرّب الكود';
+}
+
+// ==================== SMART ERROR MESSAGES ====================
+const smartErrors = [
+  {
+    test: c => /Window\s*\./i.test(c) && !/window\s*\./.test(c),
+    msg: '⚠️ خطأ في الكتابة: كتبت <b>Window</b> بحرف W كبير!\nالصحيح: <b style="color:#00d4ff">window.alert()</b> — JavaScript حساسة للأحرف الكبيرة والصغيرة'
+  },
+  {
+    test: c => /Document\s*\./i.test(c) && !/document\s*\./.test(c),
+    msg: '⚠️ خطأ في الكتابة: كتبت <b>Document</b> بحرف D كبير!\nالصحيح: <b style="color:#00d4ff">document.write()</b>'
+  },
+  {
+    test: c => /Function\s+\w/i.test(c) && !/function\s+\w/.test(c),
+    msg: '⚠️ خطأ في الكتابة: كتبت <b>Function</b> بحرف F كبير!\nالصحيح: <b style="color:#00d4ff">function myFunc()</b>'
+  },
+  {
+    test: c => /window\.Alert\s*\(/i.test(c),
+    msg: '⚠️ خطأ: كتبت <b>Alert</b> بحرف A كبير!\nالصحيح: <b style="color:#00d4ff">window.alert()</b>'
+  },
+  {
+    test: c => /document\.Write\s*\(/i.test(c),
+    msg: '⚠️ خطأ: كتبت <b>Write</b> بحرف W كبير!\nالصحيح: <b style="color:#00d4ff">document.write()</b>'
+  },
+  {
+    test: c => /document\.getElementbyId\s*\(/i.test(c) && !/document\.getElementById\s*\(/.test(c),
+    msg: '⚠️ خطأ: اسم الدالة غير صحيح!\nالصحيح: <b style="color:#00d4ff">document.getElementById()</b> — لاحظ الحرف B كبير في By'
+  },
+  {
+    test: c => {
+      // Only warn about missing semicolon if alert call is on its own line with no semicolon
+      var lines = c.split('\n');
+      return lines.some(function(l) {
+        var t = l.trim();
+        return t.startsWith('window.alert(') && t.endsWith(')') && !t.endsWith(');');
+      });
+    },
+    msg: '⚠️ تنبيه: نسيت الفاصلة المنقوطة <b style="color:#f59e0b">;</b> في نهاية السطر! الصحيح: <b style="color:#00d4ff">window.alert("...");</b>'
+  },
+  {
+    test: c => (c.match(/\(/g)||[]).length !== (c.match(/\)/g)||[]).length,
+    msg: '⚠️ خطأ: عدد الأقواس غير متساوٍ! تحقق من أن كل <b style="color:#f59e0b">(</b> له إغلاق <b style="color:#f59e0b">)</b>'
+  }
+];
+
+function checkSmartErrors(code) {
+  for (const rule of smartErrors) {
+    if (rule.test(code)) return rule.msg;
+  }
+  return null;
+}
+
+// ==================== EDITOR ====================
+function runCode() {
+  const code = document.getElementById('codeArea').value.trim();
+  if (!code) return;
+  const out = document.getElementById('outputDiv');
+  const frame = document.getElementById('previewFrame');
+
+  // Smart error check FIRST
+  const smartErr = checkSmartErrors(code);
+  if (smartErr) {
+    out.innerHTML = `<div style="color:var(--danger);line-height:1.8;white-space:pre-wrap;">${smartErr}</div>`;
+    // Still try to run so they see the visual effect too
+  }
+
+  // Replace window.alert with a custom visible popup inside the iframe
+  const injectJS = `
+    window.onerror = function(msg) {
+      var b = document.getElementById('_err_');
+      if (!b) { b = document.createElement('div'); b.id='_err_';
+        b.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#7f1d1d;color:#fca5a5;font-size:13px;padding:10px;z-index:9999;direction:rtl;';
+        document.body.appendChild(b); }
+      b.textContent = 'خطأ: ' + msg;
+      return true;
+    };
+    window.alert = function(msg) {
+      var old = document.getElementById('_al_');
+      if (old) old.remove();
+      var d = document.createElement('div'); d.id='_al_';
+      d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;z-index:9999;';
+      d.innerHTML='<div style="background:#1e293b;border:2px solid #00d4ff;border-radius:16px;padding:24px;min-width:220px;max-width:85%;text-align:center;">'
+        +'<div style="font-size:26px;margin-bottom:8px;">🔔</div>'
+        +'<div style="font-size:13px;color:#94a3b8;margin-bottom:6px;">window.alert()</div>'
+        +'<div style="font-size:15px;color:#00d4ff;background:#0f172a;padding:10px;border-radius:10px;margin:8px 0;direction:rtl;font-family:Tajawal,Arial,sans-serif;">'+msg+'</div>'
+        +'<div style="font-size:11px;color:#10b981;margin-bottom:12px;">✅ تعمل بنجاح!</div>'
+        +'<button onclick="document.getElementById(\'_al_\').remove()" style="background:linear-gradient(135deg,#7c3aed,#00d4ff);color:#fff;border:none;padding:8px 26px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;">موافق</button>'
+        +'</div>';
+      document.body.appendChild(d);
+    };
+  `;
+
+  // Build final HTML — always inject our script as FIRST thing in <head>
+  function buildFinalHTML(userCode) {
+    var scriptTag = '<scr'+'ipt>\n' + injectJS + '\n</sc'+'ript>';
+    var fullCode = userCode;
+
+    // If user wrote a complete HTML page
+    if (fullCode.toLowerCase().includes('<!doctype') || fullCode.toLowerCase().includes('<html')) {
+      // Insert our script as very first child of <head>
+      // Use case-insensitive string search manually
+      var lower = fullCode.toLowerCase();
+      var headEnd = lower.indexOf('</head>');
+      var headStart = lower.indexOf('<head');
+      var headTagEnd = lower.indexOf('>', headStart) + 1;
+      if (headStart >= 0) {
+        // Insert right after <head...> opening tag
+        fullCode = fullCode.slice(0, headTagEnd) + scriptTag + fullCode.slice(headTagEnd);
+      } else if (lower.includes('<body')) {
+        var bodyIdx = lower.indexOf('<body');
+        fullCode = fullCode.slice(0, bodyIdx) + '<head>' + scriptTag + '</head>' + fullCode.slice(bodyIdx);
+      } else {
+        fullCode = scriptTag + fullCode;
+      }
+      return fullCode;
+    } else {
+      // Snippet — wrap fully
+      return '<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="UTF-8"/>'
+        + scriptTag
+        + '<style>body{font-family:Tahoma,Arial,sans-serif;padding:14px;direction:rtl;}</style>'
+        + '</head><body>' + fullCode + '</body></html>';
+    }
+  }
+
+  if (code.includes('<') || code.includes('document') || code.includes('window') || code.includes('Window') || code.includes('alert') || code.includes('write')) {
+    var html = buildFinalHTML(code);
+    frame.srcdoc = html;
+    if (!smartErr) {
+      out.innerHTML = '<span style="color:var(--accent3)">▶ يتم التشغيل في المعاينة...</span>';
+    }
+  } else {
+    try {
+      let result = '';
+      const origLog = console.log;
+      console.log = (...args) => { result += args.join(' ') + '\n'; };
+      const val = eval(code);
+      console.log = origLog;
+      if (val !== undefined && result === '') result = String(val);
+      if (!smartErr) out.innerHTML = '<span class="output-success">'+escHtml(result || '✓ تم التنفيذ بنجاح')+'</span>';
+    } catch(e) {
+      let tip = /Window/i.test(e.message) ? ' — اكتب window بحرف w صغير' : '';
+      out.innerHTML = '<div style="color:var(--danger);">⚠️ '+escHtml(e.message)+tip+'</div>';
+    }
+  }
+}
+
+function resetCode() {
+  document.getElementById('codeArea').value = '';
+  document.getElementById('outputDiv').innerHTML = 'جاهز للتشغيل...';
+  document.getElementById('previewFrame').srcdoc = '';
+}
+
+const hints = [
+  'تذكر: كل جملة JS تنتهي بـ ;',
+  'document.write() تكتب داخل صفحة HTML',
+  'window.alert() تعرض نافذة منبثقة',
+  'document.getElementById("المعرف") للوصول لعنصر',
+  'function اسم() { } لتعريف دالة',
+  'var x = قيمة; لتعريف متغير',
+  'استخدم new Date() للحصول على الوقت الحالي',
+];
+let hintIdx = 0;
+function showHint() {
+  showToast('💡 ' + hints[hintIdx % hints.length]);
+  hintIdx++;
+}
+
+// ==================== EXERCISES ====================
+function renderExercises() {
+  const container = document.getElementById('exercisesList');
+  container.innerHTML = exercises.map(ex => `
+    <div class="exercise-card ${solvedExercises.has(ex.id) ? 'active-ex' : ''}" id="excard-${ex.id}">
+      <div class="ex-num">${ex.num}</div>
+      <div class="ex-title">${ex.title}</div>
+      <div class="ex-desc">${ex.desc.replace(/\n/g, '<br/>')}</div>
+      <div class="ex-status">
+        <div class="status-dot ${solvedExercises.has(ex.id) ? 'solved' : ''}"></div>
+        <span style="color:var(--text2);font-size:11px;">${solvedExercises.has(ex.id) ? 'تم الحل ✓' : 'لم يتم الحل بعد'}</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn btn-run" onclick="loadExercise(${ex.id})" style="flex:1;justify-content:center;font-size:12px;">💻 افتح في المحرر</button>
+        <button class="btn btn-check" onclick="markSolved(${ex.id})" style="font-size:12px;">✓ حللتها</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function loadExercise(id) {
+  const ex = exercises[id];
+  currentLessonCode = ex.starter;
+  document.getElementById('codeArea').value = ex.starter;
+  document.getElementById('editorTitle').textContent = `🏋️ ${ex.num} — ${ex.title}`;
+  switchTab('editor');
+}
+
+function markSolved(id) {
+  if (!solvedExercises.has(id)) {
+    solvedExercises.add(id);
+    addScore(20);
+    showToast('🏆 أحسنت! حللت التدريب! +20 نقطة');
+    renderExercises();
+    updateProgress();
+  } else {
+    showToast('✅ هذا التدريب محلول بالفعل');
+  }
+}
+
+// ==================== QUIZ ====================
+let quizAnsweredCount = 0;
+let quizTotalCorrect = 0;
+
+function renderQuiz() {
+  const c = document.getElementById('quizContainer');
+  c.innerHTML = quizData.map((q, qi) => `
+    <div class="quiz-card" id="qcard-${qi}">
+      <div class="quiz-q">س${qi+1}: ${q.q}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, oi) => `
+          <button class="quiz-option ${q.arabic ? 'arabic-opt' : ''}" 
+            id="qopt-${qi}-${oi}" 
+            onclick="answerQuiz(${qi}, ${oi})">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb-${qi}"></div>
+    </div>
+  `).join('');
+  document.getElementById('quizScore').textContent = '0/' + quizData.length;
+  quizAnsweredCount = 0;
+  quizTotalCorrect = 0;
+}
+
+function answerQuiz(qi, oi) {
+  const q = quizData[qi];
+  const fb = document.getElementById(`qfb-${qi}`);
+  // Already answered?
+  if (fb.classList.contains('show')) return;
+
+  const correct = oi === q.correct;
+  const selBtn = document.getElementById(`qopt-${qi}-${oi}`);
+  const corrBtn = document.getElementById(`qopt-${qi}-${q.correct}`);
+
+  selBtn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) corrBtn.classList.add('correct');
+
+  // disable all
+  q.options.forEach((_, i) => {
+    const b = document.getElementById(`qopt-${qi}-${i}`);
+    b.disabled = true;
+  });
+
+  fb.classList.add('show', correct ? 'ok' : 'no');
+  fb.textContent = correct ? '✅ إجابة صحيحة!' : `❌ الإجابة الصحيحة: ${q.options[q.correct]}`;
+
+  quizAnsweredCount++;
+  if (correct) {
+    quizTotalCorrect++;
+    addScore(15);
+  }
+  document.getElementById('quizScore').textContent = `${quizTotalCorrect}/${quizAnsweredCount}`;
+  if (quizAnsweredCount === quizData.length) {
+    updateProgress();
+    const pct = Math.round(quizTotalCorrect/quizData.length*100);
+    setTimeout(() => showToast(`🎯 أنهيت الاختبار! ${pct}% إجابات صحيحة`), 500);
+  }
+}
+
+function resetQuiz() {
+  renderQuiz();
+}
+
+// ==================== CHEATSHEET ====================
+function renderCheat() {
+  const c = document.getElementById('cheatContent');
+  c.innerHTML = cheatData.map(section => `
+    <div class="cheat-section">
+      <div class="cheat-title">${section.title}</div>
+      ${section.items.map(item => `
+        <div class="cheat-item">
+          <div class="cheat-code">${item.code}</div>
+          <div class="cheat-desc">${item.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+// ==================== HELPERS ====================
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function addScore(pts) {
+  score += pts;
+  document.getElementById('scoreChip').textContent = score + ' نقطة';
+}
+
+function updateProgress() {
+  const total = lessons.length + exercises.length + quizData.length;
+  const done = completedLessons.size + solvedExercises.size + quizAnsweredCount;
+  const pct = Math.min(100, Math.round(done / total * 100));
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Auto-run on typing (debounced)
+let runTimer;
+document.getElementById('codeArea').addEventListener('input', () => {
+  clearTimeout(runTimer);
+  runTimer = setTimeout(() => {
+    const code = document.getElementById('codeArea').value.trim();
+    if (code && (code.includes('<') || code.includes('document'))) {
+      runCode();
+    }
+  }, 1500);
+});
+
+
+// ==================== STUDENT TRACKING ====================
+let studentName = '';
+let studentClass = '';
+let sessionStart = Date.now();
+let runCount = 0;
+let activeMinutes = 0;
+let minuteTimer = null;
+
+function startSession() {
+  const n = document.getElementById('studentNameInput').value.trim();
+  const c = document.getElementById('studentClassInput').value.trim();
+  if (!n) { document.getElementById('studentNameInput').style.borderColor='var(--danger)'; return; }
+  studentName = n;
+  studentClass = c || 'غير محدد';
+  sessionStart = Date.now();
+  document.getElementById('nameModal').classList.remove('open');
+  document.getElementById('header-name').textContent = '👩‍💻 ' + studentName;
+  // start minute counter
+  minuteTimer = setInterval(() => { activeMinutes++; }, 60000);
+  showToast('🌟 أهلاً ' + studentName + '! وفقك الله');
+}
+
+function getSessionMinutes() {
+  return Math.max(1, Math.round((Date.now() - sessionStart) / 60000));
+}
+
+function getLevel() {
+  if (score >= 200) return { label: 'مطوّرة محترفة 🏆', color: '#f59e0b' };
+  if (score >= 130) return { label: 'مبرمجة متقدمة ⭐', color: '#7c3aed' };
+  if (score >= 70)  return { label: 'مبرمجة ناشئة 🌱', color: '#10b981' };
+  return { label: 'متعلمة جديدة 💡', color: '#00d4ff' };
+}
+
+function getPerformanceGrade() {
+  const total = lessons.length * 10 + exercises.length * 20 + quizData.length * 15;
+  const pct = Math.round(score / total * 100);
+  if (pct >= 90) return { grade: 'ممتازة', color: '#10b981', stars: 5 };
+  if (pct >= 75) return { grade: 'جيدة جداً', color: '#00d4ff', stars: 4 };
+  if (pct >= 60) return { grade: 'جيدة', color: '#7c3aed', stars: 3 };
+  if (pct >= 40) return { grade: 'مقبولة', color: '#f59e0b', stars: 2 };
+  return { grade: 'تحتاج مراجعة', color: '#ef4444', stars: 1 };
+}
+
+// ==================== CERTIFICATE ====================
+function showCertificate() {
+  if (!studentName) { showToast('⚠️ أدخلي اسمك أولاً من زر المعلمة'); return; }
+  const level = getLevel();
+  const perf = getPerformanceGrade();
+  const today = new Date().toLocaleDateString('ar-SA', {year:'numeric',month:'long',day:'numeric'});
+  const stars = '★'.repeat(perf.stars) + '☆'.repeat(5 - perf.stars);
+  const totalMax = lessons.length * 10 + exercises.length * 20 + quizData.length * 15;
+  const pct = Math.min(100, Math.round(score / totalMax * 100));
+
+  document.getElementById('certContent').innerHTML = `
+    <div id="certPrintArea" style="text-align:center;padding:10px;">
+      <!-- Gold border decoration -->
+      <div style="border:3px solid #f59e0b;border-radius:16px;padding:24px;background:linear-gradient(135deg,#0a0e1a,#1a0533);position:relative;">
+        <div style="position:absolute;top:8px;left:8px;font-size:20px;">✦</div>
+        <div style="position:absolute;top:8px;right:8px;font-size:20px;">✦</div>
+        <div style="position:absolute;bottom:8px;left:8px;font-size:20px;">✦</div>
+        <div style="position:absolute;bottom:8px;right:8px;font-size:20px;">✦</div>
+
+        <div style="font-size:36px;margin-bottom:4px;">👩‍💻</div>
+        <div style="font-size:11px;color:#f59e0b;letter-spacing:3px;font-weight:700;margin-bottom:8px;">CODEHER — مُبرمِجة</div>
+        <div style="font-size:13px;color:#94a3b8;margin-bottom:16px;">شهادة إتمام وإنجاز</div>
+
+        <div style="font-size:11px;color:#64748b;margin-bottom:6px;">تُمنح هذه الشهادة إلى</div>
+        <div style="font-size:26px;font-weight:900;color:#f59e0b;margin-bottom:4px;text-shadow:0 0 20px rgba(245,158,11,0.5);">${studentName}</div>
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:16px;">الفصل: ${studentClass}</div>
+
+        <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:10px;margin-bottom:14px;">
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">لإتمامها درس</div>
+          <div style="font-size:15px;font-weight:800;color:#e2e8f0;">الموقع الإلكتروني التفاعلي — JavaScript</div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:2px;">التقنية الرقمية 2 — ثاني ثانوي</div>
+        </div>
+
+        <!-- Stats grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;">
+          <div style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);border-radius:10px;padding:8px;">
+            <div style="font-size:20px;font-weight:900;color:#00d4ff;">${score}</div>
+            <div style="font-size:10px;color:#94a3b8;">نقطة</div>
+          </div>
+          <div style="background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);border-radius:10px;padding:8px;">
+            <div style="font-size:20px;font-weight:900;color:#7c3aed;">${pct}%</div>
+            <div style="font-size:10px;color:#94a3b8;">إنجاز</div>
+          </div>
+          <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:8px;">
+            <div style="font-size:20px;font-weight:900;color:#10b981;">${getSessionMinutes()}</div>
+            <div style="font-size:10px;color:#94a3b8;">دقيقة</div>
+          </div>
+        </div>
+
+        <!-- Performance -->
+        <div style="font-size:22px;color:#f59e0b;letter-spacing:3px;margin-bottom:4px;">${stars}</div>
+        <div style="display:inline-block;background:${perf.color};color:white;padding:4px 20px;border-radius:20px;font-size:13px;font-weight:800;margin-bottom:12px;">${perf.grade}</div>
+
+        <div style="font-size:13px;font-weight:700;color:${level.color};margin-bottom:14px;">${level.label}</div>
+
+        <div style="border-top:1px solid rgba(245,158,11,0.3);padding-top:12px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="text-align:right;">
+            <div style="font-size:10px;color:#64748b;">تاريخ الإصدار</div>
+            <div style="font-size:12px;color:#e2e8f0;font-weight:700;">${today}</div>
+          </div>
+          <div style="font-size:28px;">🎓</div>
+          <div style="text-align:left;">
+            <div style="font-size:10px;color:#64748b;">توقيع المعلمة</div>
+            <div style="font-size:12px;color:#f59e0b;font-weight:700;">CodeHer ✦</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('certModal').classList.add('open');
+}
+
+function printCert() {
+  const content = document.getElementById('certPrintArea').innerHTML;
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"/>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"/>
+    <title>شهادة ${studentName}</title>
+    <style>
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { font-family:'Tajawal',sans-serif; background:#0a0e1a; color:#e2e8f0; padding:30px; display:flex; align-items:center; justify-content:center; min-height:100vh; }
+      @media print { body { background:#fff; } }
+    </style>
+  </head><body>${content}</body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 800);
+}
+
+// ==================== TEACHER DASHBOARD ====================
+function renderTeacherPanel() {
+  const totalMax = lessons.length * 10 + exercises.length * 20 + quizData.length * 15;
+  const pct = Math.min(100, Math.round(score / totalMax * 100));
+  const perf = getPerformanceGrade();
+  const level = getLevel();
+  const mins = getSessionMinutes();
+  const today = new Date().toLocaleDateString('ar-SA', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+  const indicators = [
+    { label: 'الدروس المكتملة', val: completedLessons.size, max: lessons.length, icon: '📚', color: '#00d4ff' },
+    { label: 'التدريبات المحلولة', val: solvedExercises.size, max: exercises.length, icon: '🏋️', color: '#7c3aed' },
+    { label: 'أسئلة الاختبار الصحيحة', val: quizTotalCorrect, max: quizData.length, icon: '🎯', color: '#10b981' },
+    { label: 'مرات تشغيل الكود', val: runCount, max: '—', icon: '▶️', color: '#f59e0b' },
+    { label: 'وقت التفاعل', val: mins + ' د', max: '—', icon: '⏱️', color: '#f59e0b' },
+    { label: 'مجموع النقاط', val: score, max: totalMax, icon: '⭐', color: '#f59e0b' },
+  ];
+
+  document.getElementById('teacherContent').innerHTML = `
+    <div style="margin-bottom:16px;">
+      <div style="font-size:16px;font-weight:900;color:#f59e0b;">👩‍🏫 لوحة تقرير الأداء</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:3px;">${today}</div>
+    </div>
+
+    <!-- Student info -->
+    ${!studentName ? `
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;text-align:center;">
+        <div style="font-size:13px;color:var(--text2);margin-bottom:12px;">لم يتم إدخال اسم الطالبة بعد</div>
+        <button class="btn btn-run" onclick="document.getElementById('nameModal').classList.add('open')" style="margin:auto;">✏️ إدخال اسم الطالبة</button>
+      </div>
+    ` : `
+      <div style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(124,58,237,0.15));border:1px solid rgba(245,158,11,0.4);border-radius:14px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;">
+        <div style="font-size:42px;">👩‍💻</div>
+        <div style="flex:1;">
+          <div style="font-size:18px;font-weight:900;color:#f59e0b;">${studentName}</div>
+          <div style="font-size:12px;color:var(--text2);">الفصل: ${studentClass}</div>
+          <div style="font-size:12px;color:${level.color};font-weight:700;margin-top:2px;">${level.label}</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:${perf.color};">${pct}%</div>
+          <div style="font-size:11px;background:${perf.color};color:white;padding:2px 10px;border-radius:20px;font-weight:700;">${perf.grade}</div>
+        </div>
+      </div>
+    `}
+
+    <!-- Progress bar -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:12px;font-weight:700;color:var(--text);">📊 نسبة الإنجاز الكلية</span>
+        <span style="font-size:13px;font-weight:900;color:var(--accent);">${pct}%</span>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;height:12px;overflow:hidden;">
+        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#7c3aed,#00d4ff);border-radius:10px;transition:width 1s ease;"></div>
+      </div>
+    </div>
+
+    <!-- Indicators grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+      ${indicators.map(ind => `
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;">
+          <div style="font-size:18px;margin-bottom:4px;">${ind.icon}</div>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">${ind.label}</div>
+          <div style="font-size:20px;font-weight:900;color:${ind.color};">${ind.val}<span style="font-size:11px;color:var(--text2);font-weight:400;">${ind.max !== '—' ? ' / ' + ind.max : ''}</span></div>
+          ${ind.max !== '—' && typeof ind.max === 'number' ? `
+            <div style="background:var(--surface2);border-radius:6px;height:4px;margin-top:6px;overflow:hidden;">
+              <div style="height:100%;width:${Math.round(parseInt(ind.val)/ind.max*100)||0}%;background:${ind.color};border-radius:6px;"></div>
+            </div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Detailed breakdown -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
+      <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px;">📋 تفاصيل الإنجاز</div>
+      ${lessons.map(l => `
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
+          <div style="font-size:14px;">${completedLessons.has(l.id) ? '✅' : '⬜'}</div>
+          <div style="font-size:12px;color:${completedLessons.has(l.id) ? 'var(--text)' : 'var(--text2)'};">${l.icon} ${l.title}</div>
+          <div style="margin-right:auto;font-size:11px;color:${completedLessons.has(l.id) ? 'var(--accent3)' : 'var(--text2)'};">${completedLessons.has(l.id) ? '+10 ✓' : '—'}</div>
+        </div>
+      `).join('')}
+      ${exercises.map(ex => `
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
+          <div style="font-size:14px;">${solvedExercises.has(ex.id) ? '🏆' : '⬜'}</div>
+          <div style="font-size:12px;color:${solvedExercises.has(ex.id) ? 'var(--text)' : 'var(--text2)'};">${ex.num}: ${ex.title}</div>
+          <div style="margin-right:auto;font-size:11px;color:${solvedExercises.has(ex.id) ? 'var(--accent3)' : 'var(--text2)'};">${solvedExercises.has(ex.id) ? '+20 ✓' : '—'}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Action buttons -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn" style="justify-content:center;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;font-size:14px;font-weight:800;padding:12px;" onclick="showCertificate()">
+        🎓 عرض وطباعة شهادة الإنجاز
+      </button>
+      <button class="btn btn-check" style="justify-content:center;font-size:13px;" onclick="copyReport()">
+        📋 نسخ التقرير للواتساب
+      </button>
+    </div>
+  `;
+}
+
+function copyReport() {
+  const perf = getPerformanceGrade();
+  const totalMax = lessons.length * 10 + exercises.length * 20 + quizData.length * 15;
+  const pct = Math.min(100, Math.round(score / totalMax * 100));
+  const today = new Date().toLocaleDateString('ar-SA');
+  const report = `📊 تقرير أداء — CodeHer
+👩‍💻 الطالبة: ${studentName || 'غير محدد'}
+🏫 الفصل: ${studentClass || 'غير محدد'}
+📅 التاريخ: ${today}
+
+📚 الدروس: ${completedLessons.size}/${lessons.length}
+🏋️ التدريبات: ${solvedExercises.size}/${exercises.length}
+🎯 الاختبار: ${quizTotalCorrect}/${quizData.length}
+⭐ النقاط: ${score}/${totalMax}
+📈 نسبة الإنجاز: ${pct}%
+⏱️ وقت التفاعل: ${getSessionMinutes()} دقيقة
+🏆 التقدير: ${perf.grade}
+
+منصة CodeHer — مُبرمِجة 👩‍💻`;
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(report).then(() => showToast('✅ تم نسخ التقرير!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = report;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('✅ تم نسخ التقرير!');
+  }
+}
+
+// Override switchTab to refresh teacher panel
+const _origSwitch = switchTab;
+window.switchTab = function(name) {
+  _origSwitch(name);
+  if (name === 'teacher') renderTeacherPanel();
+};
+
+// Track run count
+const _origRun = runCode;
+window.runCode = function() {
+  runCount++;
+  _origRun();
+};
+
+
+// Show name modal on load
+window.addEventListener('load', function() {
+  setTimeout(() => document.getElementById('nameModal').classList.add('open'), 500);
+});
+
+init();
+</script>
+
+<!-- CERTIFICATE MODAL -->
+<div class="modal-overlay" id="certModal" style="z-index:300;">
+  <div class="modal" style="max-width:600px;background:linear-gradient(135deg,#0d1b2e,#1a0533);border:2px solid #f59e0b;">
+    <div id="certContent"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button class="btn" style="flex:1;justify-content:center;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;font-size:14px;" onclick="printCert()">🖨️ طباعة / حفظ PDF</button>
+      <button class="btn btn-reset" onclick="document.getElementById('certModal').classList.remove('open')">✕ إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT NAME MODAL -->
+<div class="modal-overlay" id="nameModal" style="z-index:400;">
+  <div class="modal" style="max-width:400px;text-align:center;">
+    <div style="font-size:32px;margin-bottom:12px;">👩‍💻</div>
+    <div style="font-size:20px;font-weight:900;color:var(--accent);margin-bottom:6px;">أهلاً في CodeHer</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:20px;">منصة تعلم JavaScript التفاعلية</div>
+    <input id="studentNameInput" type="text" placeholder="اكتبي اسمك هنا..." 
+      style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-family:Tajawal,sans-serif;font-size:15px;color:var(--text);outline:none;text-align:center;margin-bottom:8px;"/>
+    <input id="studentClassInput" type="text" placeholder="رقم الفصل (مثال: ١-أ)" 
+      style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-family:Tajawal,sans-serif;font-size:15px;color:var(--text);outline:none;text-align:center;margin-bottom:16px;"/>
+    <button class="btn btn-run" style="width:100%;justify-content:center;font-size:15px;" onclick="startSession()">🚀 ابدئي رحلتك</button>
+  </div>
+</div>
+
+</body>
+</html>
